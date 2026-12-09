@@ -204,7 +204,7 @@ DISABLE_AUTOUPDATER=1
     "allowUnsandboxedCommands": false,
     "failIfUnavailable": true,
     "excludedCommands": ["bin/learn.sh *", "./bin/learn.sh *", "bin/promote-skill.sh *", "./bin/promote-skill.sh *"],
-    "filesystem": { "denyRead": ["~/.ssh", "~/.aws", "~/**/.env", "//data/claude"] },
+    "filesystem": { "denyRead": ["~/.ssh", "~/.aws", "//data/jarvis/**/.env", "//data/claude"] },
     "network": { "allowedDomains": ["api.telegram.org"] }
   },
   "hooks": {
@@ -531,7 +531,7 @@ IDs are the ones in `security-checklist.md` (SEC-01…SEC-33, stable). Every row
 | SEC-05 Control plane on loopback | Nothing listens; Remote Control not used; no `docker -p` | docker run |
 | SEC-06 Railway exposure | No public domain (worker); one replica per volume. Healthcheck N/A: nothing listens, so uptime = restart policy `Always` + daily heartbeat message | railway.ts, dashboard |
 | SEC-07 Sandbox / container | `sandbox.enabled` + `allowUnsandboxedCommands:false` + `failIfUnavailable:true`; Dockerfile `USER node`; container `no-new-privileges`, pids/memory limits. Fallback if bubblewrap can't run: Known issues #2 | settings.json, Dockerfile |
-| SEC-08 Credential paths unreadable | `denyRead` `~/.ssh`, `~/.aws`, `~/**/.env`, `/data/claude` + deny `Read(**/.env)`, `Read(~/.ssh/**)`, `Read(~/.aws/**)`, `.credentials.json`; no host home mounted | settings.json |
+| SEC-08 Credential paths unreadable | `denyRead` `~/.ssh`, `~/.aws`, `/data/jarvis/**/.env` (never a home-wide `~/**/…` glob: on Linux/WSL the sandbox expands it by walking all of `$HOME` (Windows drives mounted under it included) before every Bash call — measured 152 s vs 3.5 s), `/data/claude` + deny `Read(**/.env)`, `Read(~/.ssh/**)`, `Read(~/.aws/**)`, `.credentials.json`; no host home mounted | settings.json |
 | SEC-09 Egress allowlist | `sandbox.network.allowedDomains: ["api.telegram.org"]` (+ only what the spec needs); WebFetch is `ask` | settings.json |
 | SEC-10 No bypass; destructive patterns denied | Never `--dangerously-skip-permissions` / `bypassPermissions`; `Bash(dangerouslyDisableSandbox:true)` is `ask`; deny `sudo`, pipe-to-shell, `rm -rf`, force-push; Verify 6 greps for bypass | jarvis-run, settings.json |
 | SEC-11 Rule of Two | Each tool/job classified [A]/[B]/[C] in spec §5; A+B+C only in chat behind relay approval, never in cron | spec, jarvis-job |

@@ -22,6 +22,8 @@ Load the `jarvis-start` skill's rules (never read secrets; ask before any change
 | Process alive | runtime's status command from `knowledge/runtimes/<id>.md` § Verify (launchctl/systemctl/pm2/`railway status`) |
 | Runtime health | `claude doctor` · `hermes doctor` / `hermes --version` · `openclaw doctor` · `ollama list` |
 | Version ≥ security floor | compare installed version with the floor in the runtime file; floor broken = 🔴 |
+| Claude login expiry (Claude tracks with `/login`) | `claude auth status --text \| grep '^Sign-in ends:'` → take the **earlier** date of "between A and B" (fallback when an older build has no such line: `claude auth status \| jq -r .loginExpiresAt`, the later date). Never print other fields. ≤ 7 days = 🟡 with the renewal steps (`claude auth login` outside the Jarvis folder, then restart the channel service; the Jarvis RUNBOOK has the steps); expired or no login = 🔴. "this login reached its time limit and cannot be renewed" in job stderr = the same 🔴. A setup-token is not the fix when the Jarvis uses claude.ai connectors or Remote Control (`knowledge/auth-matrix.md` Q2/Q5) |
+| Sandbox start-up (Claude tracks with sandbox) | no `denyRead` entry of the form `~/**/…` in the launch/headless settings: on Linux/WSL the sandbox expands it by walking all of `$HOME`, including Windows drives mounted under it, before **every** Bash call (measured 2026-12-09: 152 s vs 3.5 s). Present = 🟡; scope it to the Jarvis folder (`~/<jarvis>/**/.env`) |
 | Channel reachable | ask the owner to send "ping"; check the log line |
 | Allowlist intact | grep the channel config for wildcards / `open` policies (fail on any) |
 | Secrets not in git | `git -C <dir> ls-files | grep -E '\.env$|auth\.json|credentials'` must be empty |
