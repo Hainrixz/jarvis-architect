@@ -266,13 +266,15 @@ marked *check live*, read it from that runtime file's linked docs at BUILD time 
 - *Why:* Sandbox defaults still let processes read most of the machine, including `~/.ssh` and
   `~/.aws/credentials` (https://code.claude.com/docs/en/sandboxing) (ASI03).
 - **How:**
-  - CC: `sandbox.filesystem.denyRead: ["~/.ssh", "~/.aws", "~/**/.env"]` **plus** permission
+  - CC: `sandbox.filesystem.denyRead: ["~/.ssh", "~/.aws", "~/<jarvis>/**/.env"]` **plus** permission
     `deny` rules `Read(~/.ssh/**)`, `Read(~/.aws/**)`, `Read(**/.env)`. The sandbox does not
-    cover the Read tool; permission rules do.
+    cover the Read tool; permission rules do. Scope the `.env` glob to the Jarvis folder,
+    never a home-wide `~/**/…` glob: on Linux/WSL the sandbox expands it by walking all of `$HOME` (Windows drives mounted under it included) before every Bash call — measured 152 s vs 3.5 s.
   - HER: these paths are protected writes by default. Also set `HERMES_WRITE_SAFE_ROOT`.
   - OC/SDK: do not mount `~/.ssh`, `~/.aws` or `~/.claude` into containers.
 - **Check:**
   - CC: `denyRead` missing any of `.ssh`, `.aws`, `.env` → MAJOR.
+  - CC: a `denyRead` entry starting with `~/**/` → MINOR (every sandboxed command can stall for minutes).
   - Any compose or volume line mounting `~/.ssh`, `~/.aws`, `~/.claude` or `~/.codex` → BLOCKER
     (that is sweep 4 when it's `~/.claude`).
 - **Grade:** MAJOR (sweep 8).

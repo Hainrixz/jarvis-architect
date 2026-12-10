@@ -261,7 +261,7 @@ How it works:
     "excludedCommands": ["bin/learn.sh *", "./bin/learn.sh *", "bin/promote-skill.sh *", "./bin/promote-skill.sh *"],
     "filesystem": {
       "denyRead": ["~/.ssh", "~/.aws", "~/.gnupg", "~/.config/gh", "~/.claude/channels",
-                   "~/.claude/.credentials.json", "~/.codex", "~/Library/Keychains", "~/**/.env"]
+                   "~/.claude/.credentials.json", "~/.codex", "~/Library/Keychains", "~/<jarvis>/**/.env"]
     },
     "credentials": {
       "envVars": [
@@ -575,7 +575,7 @@ IDs are the ones defined in `security-checklist.md` (SEC-01…SEC-33). Every con
 | SEC-05 | No public control plane | Nothing listens. Remote Control is outbound HTTPS only. fakechat (`localhost:8787`) is demo-only and never enabled in a real Jarvis |
 | SEC-06 | Railway exposure | N/A (local host) |
 | SEC-07 | Sandbox on | `launch-settings.json`: `enabled`, `allowUnsandboxedCommands: false`, `failIfUnavailable: true`. Native Windows **fails** this control, so use WSL2 |
-| SEC-08 | Credential paths unreadable | `sandbox.filesystem.denyRead` (`~/.ssh`, `~/.aws`, `~/**/.env`, `~/.claude/channels`, credentials) **plus** permission `deny` rules `Read(~/.ssh/**)`, `Read(~/.aws/**)`, `Read(**/.env)` (the sandbox doesn't cover the Read tool) |
+| SEC-08 | Credential paths unreadable | `sandbox.filesystem.denyRead` (`~/.ssh`, `~/.aws`, `~/<jarvis>/**/.env`, `~/.claude/channels`, credentials; never a home-wide `~/**/…` glob: on Linux/WSL the sandbox expands it by walking all of `$HOME` (Windows drives mounted under it included) before every Bash call — measured 152 s vs 3.5 s) **plus** permission `deny` rules `Read(~/.ssh/**)`, `Read(~/.aws/**)`, `Read(**/.env)` (the sandbox doesn't cover the Read tool) |
 | SEC-09 | Egress allowlist | `network.allowedDomains` minimal + `strictAllowlist: true` via `--settings`. WebFetch is governed by permission rules (`WebFetch(domain:…)` allow rules also join the strict allowlist) |
 | SEC-10 | No bypass flags; destructive patterns hard-denied | Launch with `--permission-mode auto`, **never** `--dangerously-skip-permissions` (the channels doc offers it for unattended use; it's forbidden here outside a disposable container). `permissions.deny` list + `guard.sh` PreToolUse deny, which apply in every mode |
 | SEC-11 | Rule of Two classification | AGENTS.md and spec §5 classify each capability [A]/[B]/[C]. Any A+B+C flow (for example "read inbox → reply") ends in a draft plus an `ask`-gated send |

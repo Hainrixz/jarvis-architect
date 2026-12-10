@@ -193,7 +193,7 @@ model fills each slot comes from `knowledge/models.json`, never from this file.
     "enabled": true,
     "allowUnsandboxedCommands": false,
     "failIfUnavailable": true,
-    "filesystem": { "denyRead": ["~/.ssh", "~/.aws", "~/**/.env"] },
+    "filesystem": { "denyRead": ["~/.ssh", "~/.aws", "~/jarvis-<name>/**/.env"] },
     "network": { "allowedDomains": [] }
   },
   "autoMemoryEnabled": false,
@@ -463,7 +463,7 @@ table, `\|` is the Markdown escape for a literal `|` in the shell check. Checks 
 | SEC-05 | No control plane exposed | Nothing listens: no port, no tunnel, no Remote Control | `! grep -Eq -- '--port\|0\.0\.0\.0\|remote-control' jobs/run-job.sh` |
 | SEC-06 | Railway exposure | *N/A* (local only; Railway = `claude-code-server`) | — |
 | SEC-07 | Sandbox | Jobs have no Bash/PowerShell tool. Sandbox still on, `allowUnsandboxedCommands:false`, `failIfUnavailable:true` (macOS/Linux/WSL2). Native Windows has none; acceptable here only because no shell tool exists. Prefer WSL2 | `jq -e '.sandbox.enabled==true and .sandbox.allowUnsandboxedCommands==false' .claude/settings.json >/dev/null` |
-| SEC-08 | Credential paths unreadable | `denyRead` `~/.ssh`, `~/.aws`, `~/**/.env` + permission deny `Read(**/.env)`, `Read(~/.ssh/**)`, `Read(~/.aws/**)`, `Read(~/.claude/.credentials.json)` | `jq -e '.permissions.deny\|index("Read(**/.env)")' .claude/settings.json >/dev/null && jq -e '.sandbox.filesystem.denyRead\|length>=3' .claude/settings.json >/dev/null` |
+| SEC-08 | Credential paths unreadable | `denyRead` `~/.ssh`, `~/.aws`, `~/jarvis-<name>/**/.env` (never a home-wide `~/**/…` glob: on Linux/WSL the sandbox expands it by walking all of `$HOME` (Windows drives mounted under it included) before every Bash call — measured 152 s vs 3.5 s) + permission deny `Read(**/.env)`, `Read(~/.ssh/**)`, `Read(~/.aws/**)`, `Read(~/.claude/.credentials.json)` | `jq -e '.permissions.deny\|index("Read(**/.env)")' .claude/settings.json >/dev/null && jq -e '.sandbox.filesystem.denyRead\|length>=3' .claude/settings.json >/dev/null` |
 | SEC-09 | Egress allowlist | `sandbox.network.allowedDomains: []`; no bare `WebFetch`, only `WebFetch(domain:…)` per job | `jq -e '.sandbox.network.allowedDomains\|index("*")==null' .claude/settings.json >/dev/null && ! grep -Eq '[,"]WebFetch[,"]' jobs/run-job.sh` |
 | SEC-10 | No bypass flags; hard deny | Never `--dangerously-skip-permissions`/`bypassPermissions`; `disableBypassPermissionsMode:"disable"`; deny list present | `! grep -rEq 'dangerously-skip-permissions\|bypassPermissions' jobs && jq -e '.permissions.disableBypassPermissionsMode=="disable" and (.permissions.deny\|length>0)' .claude/settings.json >/dev/null` |
 | SEC-11 | Rule of Two | Jobs may hold [A] untrusted input (web search, read-only inbox) + [B] private data (USER.md, calendar), **never [C]**: no send/write tools, no bare WebFetch, no memory writes. The only outbound action is the wrapper's fixed send to the owner, not model-controlled. Each job is a row in spec §5 | `! grep -Eq '(^\|[,"])(Bash\|Edit\|Write\|WebFetch)([,"]\|$)' jobs/run-job.sh` |

@@ -12,7 +12,18 @@ Pin refreshes from `/jarvis-refresh` go under *Changed* with their source URL.
 
 ## [Unreleased]
 
-Nothing yet.
+### Fixed
+
+- Sandbox `denyRead` no longer uses a home-wide `~/**/.env` glob (claude-code-local, claude-p-cron,
+  claude-code-server, SEC-08). On Linux/WSL the sandbox expanded it by walking all of `$HOME`,
+  including Windows drives mounted under it, before every Bash call: measured 152 s vs 3.5 s per
+  command on a real Jarvis. The glob is now scoped to the Jarvis folder; `jarvis-validator` flags a
+  `~/**/` entry as MINOR.
+
+### Added
+
+- `/jarvis-doctor`: Claude login expiry check (`claude auth status`, earlier "Sign-in ends" date;
+  🟡 at 7 days, 🔴 when expired) and a sandbox start-up check for home-wide `denyRead` globs.
 
 ---
 

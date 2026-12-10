@@ -68,7 +68,8 @@ check fails at its grade. Byte-identical copies are checked by reading both file
    without auth → BLOCKER. Webhook endpoint without secret-token / signature check → MAJOR.
 8. **Sandbox.** Claude Code tracks: `--dangerously-skip-permissions` or `bypassPermissions`
    outside a disposable container → BLOCKER; sandbox not enabled where the OS supports it → MAJOR;
-   no `denyRead` for `~/.ssh`, `~/.aws`, `**/.env` → MAJOR. Hermes: `terminal.backend` not docker
+   no `denyRead` for `~/.ssh`, `~/.aws`, `.env` (scoped: `~/<jarvis>/**/.env`) → MAJOR; a home-wide
+   `~/**/…` `denyRead` entry → MINOR (the sandbox walks all of `$HOME` before every command). Hermes: `terminal.backend` not docker
    for a server deploy → MAJOR, **except** Hermes on Railway, where `terminal.backend: local`
    inside the non-root container is the documented compensating control
    (`knowledge/runtimes/hermes.md` § Security hardening) and spec §4 says "SEC-07: container
