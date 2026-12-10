@@ -1,6 +1,6 @@
 {
   "name": "jarvis-architect",
-  "owner": { "name": "Enrique Rocha", "url": "https://github.com/Hainrixz" },
+  "owner": { "name": "Enrique Rocha", "url": "https://github.com/soyenriquerocha" },
   "metadata": {
     "description": "EN: Jarvis Architect by @soyenriquerocha — tododeia.com. ES: Jarvis Architect por @soyenriquerocha — tododeia.com."
   },
@@ -11,7 +11,7 @@
       "version": "1.0.0",
       "description": "Interviews you, decides your runtime/model/host/channels, and builds your own personal Jarvis with you — locally or on Railway. / Te entrevista, decide y construye contigo tu propio Jarvis.",
       "category": "productivity",
-      "author": { "name": "Enrique Rocha", "url": "https://github.com/Hainrixz" }
+      "author": { "name": "Enrique Rocha", "url": "https://github.com/soyenriquerocha" }
     }
   ]
 }

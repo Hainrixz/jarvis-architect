@@ -41,7 +41,7 @@ Todo lo que no está en esta lista es interno y puede cambiar en un PATCH.
    (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`):
 
    ```
-   /plugin marketplace add Hainrixz/jarvis-architect
+   /plugin marketplace add soyenriquerocha/jarvis-architect
    /plugin install jarvis-architect@jarvis-architect
    ```
 

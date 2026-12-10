@@ -213,5 +213,5 @@ entiende audio, video, fotos y PDFs.*
 - [SECURITY.md](SECURITY.md) with a private reporting route and the threat model for a repo whose
   output is instructions an agent executes.
 
-[Unreleased]: https://github.com/Hainrixz/jarvis-architect/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/Hainrixz/jarvis-architect/releases/tag/v1.0.0
+[Unreleased]: https://github.com/soyenriquerocha/jarvis-architect/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/soyenriquerocha/jarvis-architect/releases/tag/v1.0.0

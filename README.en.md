@@ -12,7 +12,7 @@
   <a href="#quick-start"><img src="https://img.shields.io/badge/Claude_Code-Plugin-D97757?style=for-the-badge&logo=claude&logoColor=white&labelColor=0B0F14" alt="Claude Code plugin"></a>
   <a href="#runtimes"><img src="https://img.shields.io/badge/Runtimes-9-38E1FF?style=for-the-badge&labelColor=0B0F14" alt="9 runtimes"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge&labelColor=0B0F14" alt="MIT license"></a>
-  <a href="https://github.com/Hainrixz/jarvis-architect/stargazers"><img src="https://img.shields.io/github/stars/Hainrixz/jarvis-architect?style=for-the-badge&color=FF6B4A&labelColor=0B0F14" alt="GitHub stars"></a>
+  <a href="https://github.com/soyenriquerocha/jarvis-architect/stargazers"><img src="https://img.shields.io/github/stars/soyenriquerocha/jarvis-architect?style=for-the-badge&color=FF6B4A&labelColor=0B0F14" alt="GitHub stars"></a>
   <a href="README.md"><img src="https://img.shields.io/badge/Idioma-Espa%C3%B1ol-0B0F14?style=for-the-badge" alt="Español"></a>
   <a href="README.en.md"><img src="https://img.shields.io/badge/Lang-English-FF6B4A?style=for-the-badge&labelColor=0B0F14" alt="English"></a>
 </p>
@@ -102,7 +102,7 @@ In the Console, create a separate *workspace* for Claude Code with its own spend
 Then clone the repo and open Claude Code inside it:
 
 ```bash
-git clone https://github.com/Hainrixz/jarvis-architect && cd jarvis-architect && claude
+git clone https://github.com/soyenriquerocha/jarvis-architect && cd jarvis-architect && claude
 ```
 
 1. Claude Code asks whether you trust the folder. The highlighted option starts on "No, exit": use the down arrow to pick "Yes, I trust this folder", then press Enter. That turns on the auto-start and the project's permissions. The prompt mentions pre-approved permissions: they are read-only checks (installed versions, RAM, OS, whether a key is set without printing it); nothing installs or deletes anything without asking you. Always open it from the `jarvis-architect` folder, not from your home folder.
@@ -115,7 +115,7 @@ git clone https://github.com/Hainrixz/jarvis-architect && cd jarvis-architect &&
 **As a plugin, no clone needed.** From any folder, inside Claude Code:
 
 ```text
-/plugin marketplace add Hainrixz/jarvis-architect
+/plugin marketplace add soyenriquerocha/jarvis-architect
 /plugin install jarvis-architect@jarvis-architect
 /jarvis-architect:jarvis-start
 ```
@@ -451,10 +451,10 @@ Before opening a PR, read [`CONTRIBUTING.md`](CONTRIBUTING.md) and the format in
 </p>
 
 <p align="center">
-  <a href="https://star-history.com/#Hainrixz/jarvis-architect&Date">
+  <a href="https://star-history.com/#soyenriquerocha/jarvis-architect&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Hainrixz/jarvis-architect&type=Date&theme=dark">
-      <img alt="Jarvis Architect star history" src="https://api.star-history.com/svg?repos=Hainrixz/jarvis-architect&type=Date" width="600">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=soyenriquerocha/jarvis-architect&type=Date&theme=dark">
+      <img alt="Jarvis Architect star history" src="https://api.star-history.com/svg?repos=soyenriquerocha/jarvis-architect&type=Date" width="600">
     </picture>
   </a>
 </p>

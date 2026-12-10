@@ -13,7 +13,7 @@ body:
         Las versiones viven solo en `knowledge/runtimes/*.md` y `knowledge/models.json`.
 
         **¿La versión fijada tiene un CVE conocido?** No lo abras aquí: repórtalo en privado según
-        [SECURITY.md](https://github.com/Hainrixz/jarvis-architect/blob/main/SECURITY.md).
+        [SECURITY.md](https://github.com/soyenriquerocha/jarvis-architect/blob/main/SECURITY.md).
 
   - type: dropdown
     id: kind

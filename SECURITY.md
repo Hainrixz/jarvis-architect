@@ -35,23 +35,23 @@ Los arreglos salen en el release más reciente. No hay backports.
 se publica.
 
 **Ruta preferida — GitHub private vulnerability reporting.** Ve a la pestaña
-[Security del repo](https://github.com/Hainrixz/jarvis-architect/security) → **Report a
+[Security del repo](https://github.com/soyenriquerocha/jarvis-architect/security) → **Report a
 vulnerability**, o directo a
-[security/advisories/new](https://github.com/Hainrixz/jarvis-architect/security/advisories/new).
+[security/advisories/new](https://github.com/soyenriquerocha/jarvis-architect/security/advisories/new).
 Solo el maintainer lo ve, y el arreglo se prepara en un fork privado antes de hacerse público.
 *(Nota para el maintainer: GitHub no la activa por defecto; se enciende en Settings → Security →
 Private vulnerability reporting —
 [doc](https://docs.github.com/en/code-security/security-advisories/working-with-repository-security-advisories/configuring-private-vulnerability-reporting-for-a-repository).)*
 
 **Si esa opción no te aparece**, contacta al maintainer en privado por
-[@Hainrixz](https://github.com/Hainrixz) o [tododeia.com](https://tododeia.com): primero un aviso
+[@soyenriquerocha](https://github.com/soyenriquerocha) o [tododeia.com](https://tododeia.com): primero un aviso
 sin detalles, luego los detalles por el canal privado que acuerden. Nunca pegues el payload en un
 mensaje público.
 
 **EN — Do not open a public issue.** Use GitHub private vulnerability reporting: the repo's
-[Security tab](https://github.com/Hainrixz/jarvis-architect/security) → **Report a vulnerability**
-([direct link](https://github.com/Hainrixz/jarvis-architect/security/advisories/new)). If it is not
-available to you, contact the maintainer privately via [@Hainrixz](https://github.com/Hainrixz) or
+[Security tab](https://github.com/soyenriquerocha/jarvis-architect/security) → **Report a vulnerability**
+([direct link](https://github.com/soyenriquerocha/jarvis-architect/security/advisories/new)). If it is not
+available to you, contact the maintainer privately via [@soyenriquerocha](https://github.com/soyenriquerocha) or
 [tododeia.com](https://tododeia.com) — a heads-up first, details only over the agreed private
 channel.
 

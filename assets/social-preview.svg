@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="t d">
-<title id="t">Jarvis Architect</title><desc id="d">Tarjeta social: anillo HUD tipo reactor, título JARVIS ARCHITECT, lema y chips de runtimes, con la URL github.com/Hainrixz/jarvis-architect.</desc>
+<title id="t">Jarvis Architect</title><desc id="d">Tarjeta social: anillo HUD tipo reactor, título JARVIS ARCHITECT, lema y chips de runtimes, con la URL github.com/soyenriquerocha/jarvis-architect.</desc>
 <!-- Headline/tagline/chip text: Space Grotesk (SIL OFL 1.1, github.com/floriankarsten/space-grotesk) converted to outlines. Small labels: system monospace stack. -->
 
 <defs>
@@ -37,5 +37,5 @@
 <g><rect x="989.68" y="470" width="84.69" height="33" rx="16.5" fill="#38E1FF" fill-opacity="0.07" stroke="#38E1FF" stroke-opacity=".55"/><circle cx="1001.68" cy="486.5" r="3" fill="#38E1FF"/><g fill="#E6EDF3"><g transform="translate(1011.68 491.9) scale(0.015)"><use href="#gt" x="0"/><use href="#gc" x="683"/><use href="#gc" x="949"/><use href="#ge" x="1215"/><use href="#gs" x="1802"/><use href="#ge" x="2669"/></g></g></g>
 <g><rect x="1084.37" y="470" width="92.2" height="33" rx="16.5" fill="#38E1FF" fill-opacity="0.07" stroke="#FF6B4A" stroke-opacity=".55"/><circle cx="1096.37" cy="486.5" r="3" fill="#FF6B4A"/><g fill="#E6EDF3"><g transform="translate(1106.37 491.9) scale(0.015)"><use href="#gy" x="0"/><use href="#ge" x="642"/><use href="#gb" x="1229"/><use href="#gc" x="1495"/><use href="#gw" x="1761"/><use href="#ge" x="2559"/><use href="#gz" x="3133"/></g></g></g>
 <path d="M540 560H576" stroke="#38E1FF" stroke-width="2"/>
-<text x="588" y="565" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="16" letter-spacing="1" fill="#E6EDF3">github.com/Hainrixz/jarvis-architect</text>
+<text x="588" y="565" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" font-size="16" letter-spacing="1" fill="#E6EDF3">github.com/soyenriquerocha/jarvis-architect</text>
 </svg>

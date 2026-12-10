@@ -13,7 +13,7 @@ body:
         - **No adjuntes tu `.jarvis/` completo.** Copia solo el paso que falló. *(Don't attach your whole
           `.jarvis/`; copy only the failing step.)*
         - Si es una versión o precio viejo, usa *Conocimiento viejo*. Si es un problema de seguridad, ve a
-          [SECURITY.md](https://github.com/Hainrixz/jarvis-architect/blob/main/SECURITY.md).
+          [SECURITY.md](https://github.com/soyenriquerocha/jarvis-architect/blob/main/SECURITY.md).
 
   - type: dropdown
     id: where

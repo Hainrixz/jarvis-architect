@@ -17,7 +17,7 @@ body:
         **versión nueva** de uno de estos, usa el formulario *Conocimiento viejo* en su lugar.
 
         **¿Encontraste una vulnerabilidad en un runtime?** No la publiques aquí: ver
-        [SECURITY.md](https://github.com/Hainrixz/jarvis-architect/blob/main/SECURITY.md).
+        [SECURITY.md](https://github.com/soyenriquerocha/jarvis-architect/blob/main/SECURITY.md).
 
   - type: input
     id: name

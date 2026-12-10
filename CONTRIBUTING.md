@@ -37,12 +37,12 @@ accidente. No lo fuerces con `git add -f`.
 | Te recomendó el runtime, host o credencial equivocada para tu caso | Issue `bug` con tu perfil (sin datos personales) y lo que debió elegir |
 | Una versión, precio, ID de modelo o política estaba vieja | Issue `conocimiento-viejo` con la fuente oficial |
 | Tu profesión no tiene pack, o el pack se queda corto | Issue `nueva-profesion` y luego PR |
-| Tu país no tiene pack (o `other` no alcanza) | Un PR de país (ver abajo), o un issue en [Discussions](https://github.com/Hainrixz/jarvis-architect/discussions) si no sabes por dónde empezar |
+| Tu país no tiene pack (o `other` no alcanza) | Un PR de país (ver abajo), o un issue en [Discussions](https://github.com/soyenriquerocha/jarvis-architect/discussions) si no sabes por dónde empezar |
 | Falta un runtime o arnés que de verdad conviene | Issue `nuevo-runtime` |
 | Un paso de `tasks.json` "pasó" pero no funcionaba | Issue `bug` citando el `verify` del paso |
 
 Si quieres presumir tu Jarvis, cuéntalo en
-[Discussions](https://github.com/Hainrixz/jarvis-architect/discussions), sin tokens ni datos de
+[Discussions](https://github.com/soyenriquerocha/jarvis-architect/discussions), sin tokens ni datos de
 clientes.
 
 **EN — Read this first: do not upload your generated Jarvis.** Do not open a PR containing the

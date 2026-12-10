@@ -11,7 +11,7 @@
 - [ ] **No hay keys, tokens, teléfonos ni datos reales de nadie.** Los ejemplos usan valores
       obviamente falsos (`123456789`, `sk-ant-...`). *(No secrets or real personal data.)*
 
-¿Quieres mostrar tu Jarvis? → [Discussions](https://github.com/Hainrixz/jarvis-architect/discussions).
+¿Quieres mostrar tu Jarvis? → [Discussions](https://github.com/soyenriquerocha/jarvis-architect/discussions).
 Los PRs con salida generada se cierran sin revisión. *(PRs with generated output are closed without
 review.)*
 
@@ -39,7 +39,7 @@ review.)*
 - [ ] **Comandos o agentes** — `.claude/skills/`, `.claude/agents/`, `.claude-plugin/`
 - [ ] **Docs** — `README.md`, `CONTRIBUTING.md`, `.github/`
 
-**SemVer según [VERSIONING.md](https://github.com/Hainrixz/jarvis-architect/blob/main/VERSIONING.md):**
+**SemVer según [VERSIONING.md](https://github.com/soyenriquerocha/jarvis-architect/blob/main/VERSIONING.md):**
 <!-- MAJOR / MINOR / PATCH y por qué. Si no estás seguro/a, dilo. -->
 
 ---
